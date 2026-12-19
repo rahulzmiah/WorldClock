@@ -118,12 +118,11 @@ describe("clock face", () => {
     assert.deepEqual(handAngles(15 * 60 + 30), { hour: 105, minute: 180 });
   });
 
-  it("draws two hands with a single stroke width and leaves the circle to the host", () => {
+  it("draws the hands as one line through the centre and leaves the circle to the host", () => {
     const svg = clockHandsSvg(15 * 60 + 30);
-    assert.equal(svg.match(/<line /g)?.length, 2);
+    assert.equal(svg.match(/<polyline /g)?.length, 1);
     assert.equal(svg.match(/<circle /g), null);
-    assert.equal(svg.match(/stroke-width/g)?.length, 1);
-    // At 15:30 the minute hand points straight down from the centre and stays inside the 64-unit box.
-    assert.ok(svg.includes('x2="32.00" y2="57.00"'));
+    // At 15:30 the line ends straight below the centre, at the minute hand's tip.
+    assert.ok(svg.includes('32,32 32.00,61.00"'));
   });
 });

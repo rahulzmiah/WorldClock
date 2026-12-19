@@ -75,10 +75,8 @@ function ClockLayout({ clocks, ...card }: LayoutProps) {
           title={clock.label}
           subtitle={withOtherDay(clock)}
           value={clock.time}
-          // A full ring in the same color as the hands, so Raycast's gauge ring reads as the clock's circle.
-          fraction={1}
-          color={Color.SecondaryText}
-          icon={{ source: clockHandsDataUri(clock.minutesIntoDay), tintColor: Color.SecondaryText }}
+          // With no fraction Raycast draws only the gauge's thin track, which reads as the clock's circle.
+          icon={{ source: clockHandsDataUri(clock.minutesIntoDay), tintColor: Color.PrimaryText }}
           tooltip={clock.tooltip}
           actions={clockActions(clock)}
         />
