@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Raycast
+.raycast-swift-build
+.swiftpm
+compiled_raycast_swift
+raycast-env.d.ts
+dist/
+
+# Misc
+.DS_Store
